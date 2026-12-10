@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Alaa — Computer Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111315;
+      --nav-bg: rgba(17, 19, 21, 0.72);
+      --surface: #181b1f;
+      --surface-2: #1f2328;
+      --border: #2a2f36;
+      --text: #e6e8eb;
+      --muted: #9aa0a6;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --radius: 10px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f7f8;
+      --nav-bg: rgba(246, 247, 248, 0.75);
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --border: #dfe3e8;
+      --text: #181a1f;
+      --muted: #5c6370;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body[dir="rtl"] {
+      font-family: "Cairo", "IBM Plex Sans", sans-serif;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1020px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header with blur */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.75fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 58ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Fixed Photo Box */
+    .photo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .photo-caption {
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0 0.15rem;
+    }
+
+    .photo-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.block:last-of-type {
+      border-bottom: none;
+    }
+
+    .block-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .block-head h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.25rem;
+    }
+
+    .block-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .level-label {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .panel p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Courses & Certificates */
+    .courses-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .course-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-head h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .course-item p {
+      font-size: 0.89rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .course-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-box {
+        max-width: 300px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        inset-inline: 0;
+        background: var(--nav-bg);
+        backdrop-filter: blur(12px) saturate(140%);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 0.9rem 4%;
+        gap: 0.75rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .skills-grid,
+      .courses-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2.4rem 0 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" data-i18n="brand">Ahmed Alaa</a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" data-i18n="navAbout">About</a></li>
+          <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+          <li><a href="#courses" data-i18n="navCourses">Courses & Certificates</a></li>
+        </ul>
+
+        <div class="actions">
+          <button type="button" class="btn-sm" id="langToggle">عربي</button>
+          <button type="button" class="btn-sm" id="themeToggle">Light</button>
+          <button type="button" class="btn-sm menu-btn" id="menuToggle">Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker" data-i18n="kicker">Computer Science • Year 1 • Innovation University</div>
+          <h1 data-i18n="name">Ahmed Alaa</h1>
+          <p data-i18n="bio">
+            First-year Computer Science student at Innovation University. Building a solid foundation in problem solving, C++ programming, networking basics, and practical everyday tools.
+          </p>
+
+          <!-- عدّل روابط التواصل الاجتماعي هنا -->
+          <div class="social-row">
+            <a href="https://github.com/ahmedalaa6654-commits" target="_blank" rel="noopener" class="social-pill">GitHub</a>
+            <a href="https://www.linkedin.com/in/ahmed-alaa-b41804455" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+            <a href="https://www.facebook.com/ahmed.alaa.186387" target="_blank" rel="noopener" class="social-pill">Facebook</a>
+            <a href="mailto:ahmedalaa6654@gmail.com" class="social-pill" data-i18n="emailLink">Email</a>
+          </div>
+        </div>
+
+        <!-- ضع مسار أو رابط صورتك الشخصية في src -->
+        <div class="photo-box">
+          <div class="photo-frame">
+            <img
+              src="images/img.jpg"
+              alt="Ahmed Alaa"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+          </div>
+          <div class="photo-caption">
+            <strong>Ahmed Alaa</strong>
+            <span class="mono" data-i18n="yearTag">CS · Yr 1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="container">
+        <div class="block-head">
+          <h2 data-i18n="skillsTitle">Skills</h2>
+          <p data-i18n="skillsSub">Core areas I practice and use regularly</p>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="courses">
+      <div class="container">
+        <div class="block-head">
+          <h2 data-i18n="coursesTitle">Courses & Certificates</h2>
+          <p data-i18n="coursesSub">Foundational training, networking courses, and certificates</p>
+        </div>
+        <div class="courses-list" id="coursesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footerLeft">Ahmed Alaa — Innovation University</span>
+      <span class="mono" data-i18n="footerRight">Computer Science</span>
+    </div>
+  </footer>
+
+  <script>
+    const dict = {
+      en: {
+        langBtn: "عربي",
+        themeLight: "Light",
+        themeDark: "Dark",
+        brand: "Ahmed Alaa",
+        navAbout: "About",
+        navSkills: "Skills",
+        navCourses: "Courses & Certificates",
+        kicker: "Computer Science • Year 1 • Innovation University",
+        name: "Ahmed Alaa",
+        bio: "First-year Computer Science student at Innovation University. Building a solid foundation in problem solving, C++ programming, networking basics, and practical everyday tools.",
+        emailLink: "Email",
+        photoFallback: "Add your photo path in <img src=\"...\">",
+        yearTag: "CS · Yr 1",
+        skillsTitle: "Skills",
+        skillsSub: "Core areas I practice and use regularly",
+        coursesTitle: "Courses & Certificates",
+        coursesSub: "Foundational training, networking courses, and certificates",
+        footerLeft: "Ahmed Alaa — Innovation University",
+        footerRight: "Computer Science",
+        skills: [
+          {
+            title: "Problem Solving",
+            level: "Core",
+            desc: "Breaking down logic problems, practicing algorithms, and working through coding exercises."
+          },
+          {
+            title: "C++",
+            level: "Core",
+            desc: "Writing structured C++ programs using conditions, loops, functions, arrays, and core syntax."
+          },
+          {
+            title: "Microsoft Office",
+            level: "Practical",
+            desc: "Word documents, Excel sheets and formulas, and clean PowerPoint presentations."
+          },
+          {
+            title: "Computer Fundamentals",
+            level: "Foundations",
+            desc: "Basic hardware concepts, operating systems, file management, and how PCs run."
+          },
+          {
+            title: "Git & GitHub",
+            level: "Tools",
+            desc: "Tracking code changes, commits, branches, and storing practice code online."
+          },
+          {
+            title: "Research & Teamwork",
+            level: "General",
+            desc: "Looking up documentation, debugging errors, and collaborating on college assignments."
+          }
+        ],
+        courses: [
+          {
+            title: "Cisco Networking & IT Essentials",
+            tag: "Course",
+            desc: "Networking fundamentals, IP addressing, routing and switching basics, PC hardware, OS setup, and troubleshooting.",
+            meta: "Cisco"
+          },
+          {
+            title: "Computer Hardware Basics Certificate",
+            tag: "Certificate",
+            desc: "Core computer hardware architecture, internal components, assembly, diagnostics, and system fundamentals.",
+            meta: "Hardware Fundamentals"
+          }
+        ]
+      },
+      ar: {
+        langBtn: "EN",
+        themeLight: "فاتح",
+        themeDark: "داكن",
+        brand: "Ahmed Alaa",
+        navAbout: "نبذة",
+        navSkills: "المهارات",
+        navCourses: "الكورسات والشهادات",
+        kicker: "علوم الحاسب • السنة الأولى • جامعة Innovation",
+        name: "Ahmed Alaa",
+        bio: "طالب في السنة الأولى بقسم علوم الحاسب في جامعة Innovation. أركز على بناء أساس قوي في حل المشكلات البرمجية ولغة C++ وأساسيات الشبكات وأدوات العمل اليومية.",
+        emailLink: "البريد",
+        photoFallback: "ضع مسار الصورة داخل <img src=\"...\">",
+        yearTag: "CS · سنة 1",
+        skillsTitle: "المهارات",
+        skillsSub: "المهارات الأساسية التي أمارسها وأطورها",
+        coursesTitle: "الكورسات والشهادات",
+        coursesSub: "الدورات التدريبية ومسارات الشبكات والشهادات",
+        footerLeft: "Ahmed Alaa — جامعة Innovation",
+        footerRight: "علوم الحاسب",
+        skills: [
+          {
+            title: "Problem Solving",
+            level: "أساسي",
+            desc: "تحليل المسائل المنطقية، التفكير الخوارزمي، والتدرب على حل التمارين البرمجية."
+          },
+          {
+            title: "C++",
+            level: "أساسي",
+            desc: "كتابة برامج C++ باستخدام الشروط، الحلقات، الدوال، المصفوفات، وأساسيات اللغة."
+          },
+          {
+            title: "Microsoft Office",
+            level: "عملي",
+            desc: "إعداد ملفات Word، الجداول والبيانات في Excel، وعروض PowerPoint."
+          },
+          {
+            title: "أساسيات الحاسب",
+            level: "تأسيسي",
+            desc: "فهم مكونات الحاسب، أنظمة التشغيل، إدارة الملفات، وطريقة عمل الجهاز."
+          },
+          {
+            title: "Git & GitHub",
+            level: "أدوات",
+            desc: "متابعة تعديلات الكود، رفع التمارين والمشاريع، وإدارة المستودعات."
+          },
+          {
+            title: "البحث والعمل الجماعي",
+            level: "عام",
+            desc: "البحث في المصادر التقنية، تتبع الأخطاء، والتعاون في المهام الجامعية."
+          }
+        ],
+        courses: [
+          {
+            title: "Cisco Networking & IT Essentials",
+            tag: "كورس",
+            desc: "أساسيات الشبكات وعناوين IP والتوجيه والتبديل، إلى جانب مكونات الحاسب وأنظمة التشغيل وتتبع الأعطال.",
+            meta: "Cisco"
+          },
+          {
+            title: "Computer Hardware Basics Certificate",
+            tag: "شهادة",
+            desc: "أساسيات معمارية الهاردوير، المكونات الداخلية للحاسب، التجميع، وفحص الأعطال.",
+            meta: "Hardware Fundamentals"
+          }
+        ]
+      }
+    };
+
+    const htmlEl = document.documentElement;
+    const bodyEl = document.body;
+    const langBtn = document.getElementById("langToggle");
+    const themeBtn = document.getElementById("themeToggle");
+    const menuBtn = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const skillsGrid = document.getElementById("skillsGrid");
+    const coursesGrid = document.getElementById("coursesGrid");
+
+    let lang = localStorage.getItem("aa_lang") || "en";
+    let theme = localStorage.getItem("aa_theme") || "dark";
+
+    function renderCards(data) {
+      skillsGrid.innerHTML = data.skills.map(item => `
+        <article class="panel">
+          <div class="panel-top">
+            <h3>${item.title}</h3>
+            <span class="level-label">${item.level}</span>
+          </div>
+          <p>${item.desc}</p>
+        </article>
+      `).join("");
+
+      coursesGrid.innerHTML = data.courses.map(course => `
+        <article class="course-item">
+          <div>
+            <div class="course-head">
+              <h3>${course.title}</h3>
+              <span class="tag">${course.tag}</span>
+            </div>
+            <p>${course.desc}</p>
+          </div>
+          <div class="course-meta mono">${course.meta}</div>
+        </article>
+      `).join("");
+    }
+
+    function setTheme(nextTheme) {
+      theme = nextTheme;
+      localStorage.setItem("aa_theme", theme);
+      htmlEl.setAttribute("data-theme", theme);
+      const t = dict[lang];
+      themeBtn.textContent = theme === "dark" ? t.themeLight : t.themeDark;
+    }
+
+    function setLang(nextLang) {
+      lang = nextLang;
+      localStorage.setItem("aa_lang", lang);
+      const isAr = lang === "ar";
+      htmlEl.setAttribute("lang", lang);
+      htmlEl.setAttribute("dir", isAr ? "rtl" : "ltr");
+      bodyEl.setAttribute("dir", isAr ? "rtl" : "ltr");
+
+      const t = dict[lang];
+      langBtn.textContent = t.langBtn;
+      themeBtn.textContent = theme === "dark" ? t.themeLight : t.themeDark;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      renderCards(t);
+    }
+
+    langBtn.addEventListener("click", () => setLang(lang === "en" ? "ar" : "en"));
+    themeBtn.addEventListener("click", () => setTheme(theme === "dark" ? "light" : "dark"));
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    setLang(lang);
+    setTheme(theme);
+  </script>
+</body>
+</html>
